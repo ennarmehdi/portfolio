@@ -5,10 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Mehdi Ennar  BTS SIO SISR</title>
   <meta name="description" content="Portfolio BTS SIO SISR de Mehdi Ennar  Cybersécurité, systèmes, réseaux" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css" /><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#1f4b6e">
 </head>
 <body>
 
@@ -24,6 +21,7 @@
       <a href="#" data-page="projets">Projets</a>
       <a href="#" data-page="stage">Stage</a>
       <a href="#" data-page="tableau">Tableau synthèse</a>
+      <a href="#" data-page="proxmox">Proxmox</a>
       <a href="#" data-page="veille">Veille techno</a>
       <a href="#" data-page="cv">Mon CV</a>
     </div>
@@ -180,11 +178,7 @@
         <h2>Travaillons ensemble</h2>
         <p>Disponible pour un stage de 4 semaines en août. Ouvert à toute opportunité en développement, support ou sécurité des systèmes.</p>
       </div>
-      <div class="contact-links">
-        <a href="mailto:mehdi.ennar@gmail.com" class="contact-link">mehdi.ennar@gmail.com</a>
-        <a href="tel:+33758985565" class="contact-link">+33 7 58 98 55 65</a>
-        <span class="contact-link">Nice, 06300</span>
-      </div>
+      <form id="contact-form" class="cform"><input name="nom" placeholder="Ton nom" required><input name="email" type="email" placeholder="Ton e-mail" required><textarea name="message" rows="4" placeholder="Ton message" required></textarea><button class="btn btn-primary" type="submit">Envoyer</button><p id="form-msg" role="status"></p></form>
     </div>
   </section>
 
@@ -239,7 +233,9 @@
         <div class="project-tags"><span>SQL</span><span>Modélisation</span><span>Merise</span></div>
       </article>
 
-      <article class="project-card reveal">
+      <article class="project-card reveal"><span class="project-badge">Virtualisation</span><h3>Cluster Proxmox haute disponibilité</h3><p>Cluster de 3 nœuds avec ZFS, réplication, HA et sauvegardes sur PBS, puis protections d'une VM (snapshot, sauvegarde, clone).</p><div class="project-tags"><span>Proxmox VE</span><span>ZFS</span><span>PBS</span><button class="linkbtn" data-page="proxmox">Voir le TP</button></div></article>
+<article class="project-card reveal"><span class="project-badge">Projet client</span><h3>Outils pour MediaSchool Nice</h3><p>Équipe de 5 : expression du besoin, cahier des charges fonctionnel et benchmark de deux scénarios (code, collaboration, communication, patrimoine) dans un budget annuel contraint.</p><div class="project-tags"><span>CDCF</span><span>Benchmark</span><span>Budget</span></div></article>
+<article class="project-card reveal">
         <span class="project-badge">Systèmes</span>
         <h3>Administration Linux / infrastructure</h3>
         <p>Installation de serveurs, configuration réseau, gestion des utilisateurs, scripts shell, sécurisation des accès sous Linux et Windows Server.</p>
@@ -265,7 +261,7 @@
       <div class="stage-meta">
         <span><strong>Entreprise :</strong> HGC Construction</span>
         <span><strong>Secteur :</strong> Bâtiment / construction</span>
-        <span><strong>Mission :</strong> Administration systèmes, accès, RGPD</span>
+        <span><strong>Rôle :</strong> Stagiaire administrateur systèmes</span> <span><strong>Mission :</strong> Administration systèmes, accès, RGPD</span>
         <span><strong>Période :</strong> 1ère année de BTS SIO SISR</span>
       </div>
     </div>
@@ -321,7 +317,13 @@
       </div>
     </div>
 
-    <div class="stage-outcome reveal">
+    <div class="section-heading reveal" style="margin:40px 0 20px"><p class="section-tag">Les outils expliqués</p><h2>Ce que fait chaque outil</h2></div>
+<div class="glass-card reveal"><h3>Du salarié au dossier</h3><pre class="mermaid">flowchart LR
+ U["Salarié"] --> G["Groupe de sécurité<br/>ex. Comptabilité"] --> N["Droits NTFS<br/>sur le dossier"] --> D[("Dossier client")]
+ UO["UO par service"] -.contient.-> G
+ GPO["GPO mots de passe"] -.s'applique à.-> UO</pre></div>
+<div class="reveal" id="tools" style="margin:16px 0 40px"></div>
+<div class="stage-outcome reveal">
       <h3>Ce que ce stage m'a appris</h3>
       <ul>
         <li>La cybersécurité en entreprise, ce n'est pas que du technique  c'est surtout de l'organisation et de la rigueur (savoir qui a accès à quoi, et pourquoi).</li>
@@ -337,130 +339,57 @@
 <!-- ════════════════════ PAGE : TABLEAU DE SYNTHESE ════════════════════ -->
 <div class="page" id="page-tableau">
   <section class="section container">
-    <div class="section-heading reveal">
-      <p class="section-tag">BTS SIO  SISR  Épreuve E4</p>
-      <h2>Tableau de synthèse des réalisations professionnelles</h2>
-      <p>Récapitulatif officiel des compétences mobilisées sur mes réalisations, en formation comme en entreprise (HGC Construction). Format conforme au tableau de synthèse E4.</p>
-    </div>
-
-    <div class="synth-header">
-      <div class="synth-legend">
-        <span><strong style="color:var(--ink)">Candidat :</strong> Ennar Mehdi</span>
-        <span>·</span>
-        <span>Centre de formation : Nice</span>
-        <span>·</span>
-        <span>Option : SISR</span>
-      </div>
-      <div class="synth-actions">
-        <a href="tableau_de_synthese_mehdi.pdf" download class="btn btn-primary">Télécharger le tableau (PDF)</a>
-      </div>
-    </div>
-
-    <div class="synth-block reveal">
-      <div class="synth-block-title">Réalisations en cours de formation</div>
-      <div class="synth-table-wrap">
-        <table class="synth-table">
-          <thead>
-            <tr>
-              <th style="min-width:260px">Réalisation</th>
-              <th>Patrimoine SI</th>
-              <th>Incidents / support</th>
-              <th>Présence en ligne</th>
-              <th>Mode projet</th>
-              <th>Service informatique</th>
-              <th>Dév. professionnel</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="competence-cell">GLPI : mise en place d'un outil de ticketing et de gestion de parc (GLPI / OCS)</td>
-              <td class="check-cell">✓</td><td class="check-cell">✓</td><td></td><td></td><td class="check-cell">✓</td><td></td>
-            </tr>
-            <tr>
-              <td class="competence-cell">Sécurisation de l'infrastructure et gestion des accès (XEILOS / pare-feu)</td>
-              <td class="check-cell">✓</td><td></td><td></td><td></td><td class="check-cell">✓</td><td></td>
-            </tr>
-            <tr>
-              <td class="competence-cell">Déploiement automatisé d'agents de sécurité  télédéploiement d'agents de supervision et d'antivirus sur les postes du réseau. Livrables : scripts PowerShell/Bash, rapport de conformité du parc.</td>
-              <td class="check-cell">✓</td><td></td><td></td><td></td><td class="check-cell">✓</td><td></td>
-            </tr>
-            <tr>
-              <td class="competence-cell">Veille technologique et cybersécurité (réalisation personnelle)</td>
-              <td></td><td></td><td></td><td></td><td></td><td class="check-cell">✓</td>
-            </tr>
-            <tr>
-              <td class="competence-cell">Projet personnel : durcissement d'un annuaire Active Directory (GPO & habilitations)</td>
-              <td class="check-cell">✓</td><td></td><td></td><td></td><td></td><td class="check-cell">✓</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="synth-block reveal">
-      <div class="synth-block-title">Réalisations en milieu professionnel  1ère année (stage HGC Construction)</div>
-      <div class="synth-table-wrap">
-        <table class="synth-table">
-          <thead>
-            <tr>
-              <th style="min-width:260px">Réalisation</th>
-              <th>Patrimoine SI</th>
-              <th>Incidents / support</th>
-              <th>Présence en ligne</th>
-              <th>Mode projet</th>
-              <th>Service informatique</th>
-              <th>Dév. professionnel</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="competence-cell">Audit du parc et des accès clients  inventaire des dossiers partagés, relevé des anomalies de droits d'accès, cartographie des données sensibles.</td>
-              <td class="check-cell">✓</td><td></td><td></td><td class="check-cell">✓</td><td></td><td></td>
-            </tr>
-            <tr>
-              <td class="competence-cell">Réorganisation des habilitations et sécurité réseau  structuration de l'Active Directory (UO, groupes de sécurité), restriction des droits NTFS selon le principe du moindre privilège.</td>
-              <td class="check-cell">✓</td><td></td><td></td><td></td><td class="check-cell">✓</td><td></td>
-            </tr>
-            <tr>
-              <td class="competence-cell">Mise en conformité RGPD et sensibilisation des utilisateurs  registre de traitement des données clients, GPO de sécurité des mots de passe, guide de bonnes pratiques.</td>
-              <td class="check-cell">✓</td><td></td><td></td><td class="check-cell">✓</td><td class="check-cell">✓</td><td></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <div class="synth-block reveal">
-      <div class="synth-block-title">Réalisations en milieu professionnel  2nde année</div>
-      <div class="synth-table-wrap">
-        <table class="synth-table">
-          <thead>
-            <tr>
-              <th style="min-width:260px">Réalisation</th>
-              <th>Patrimoine SI</th>
-              <th>Incidents / support</th>
-              <th>Présence en ligne</th>
-              <th>Mode projet</th>
-              <th>Service informatique</th>
-              <th>Dév. professionnel</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="competence-cell" style="color:var(--muted)">À compléter au fil de la 2nde année.</td>
-              <td></td><td></td><td></td><td></td><td></td><td></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-
-    <p style="color:var(--muted);font-size:.82rem;margin-top:8px">Ce tableau reprend le format officiel de l'épreuve E4 du BTS SIO. La version PDF téléchargeable ci-dessus est celle utilisée pour le dossier.</p>
+    <div class="section-heading reveal"><p class="section-tag">BTS SIO SISR · Épreuve E4</p><h2>Tableau de synthèse des réalisations</h2>
+    <p>Chaque réalisation est rattachée aux six blocs de compétences. Survole une colonne pour la mettre en évidence, filtre par contexte, et vois la couverture en un coup d'œil.</p></div>
+    <div class="synth-header"><div class="synth-legend"><span><strong style="color:var(--ink)">Candidat :</strong> Ennar Mehdi</span><span>·</span><span>Centre de formation : Nice</span><span>·</span><span>Option : SISR</span></div>
+    <div class="synth-actions"><button class="btn btn-primary" onclick="window.print()">Imprimer / PDF</button></div></div>
+    <div class="chips"><button class="chip on" data-f="all">Toutes</button><button class="chip" data-f="formation">Formation</button><button class="chip" data-f="stage">Stage</button><span id="synth-count"></span></div>
+    <div class="synth-block reveal"><div class="synth-table-wrap"><table class="synth-table" id="synth-table"><thead><tr id="synth-head"></tr></thead><tbody id="synth-body"></tbody></table></div></div>
+    <div class="charts-2"><div class="glass-card"><h3>Couverture par bloc</h3><div class="cv"><canvas id="chart-radar"></canvas></div></div><div class="glass-card"><h3>Formation et stage</h3><div class="cv"><canvas id="chart-ctx"></canvas></div></div></div>
   </section>
   <footer class="footer"><div class="container footer-content"><p>© 2026 Mehdi Ennar · Tableau de synthèse BTS SIO E4</p></div></footer>
 </div>
 
-<!-- ════════════════════ PAGE : VEILLE ════════════════════ -->
+<!-- PAGE : PROXMOX -->
+<div class="page" id="page-proxmox">
+  <section class="section container">
+    <div class="section-heading reveal"><p class="section-tag">Virtualisation et haute disponibilité</p><h2>Cluster Proxmox VE à 3 nœuds</h2>
+    <p>Deux travaux pratiques sur la même plateforme : construire un cluster capable de survivre à la panne d'une machine, puis protéger une VM de plusieurs façons.</p></div>
+    <div class="glass-card reveal"><h3>Architecture du TP</h3><pre class="mermaid">flowchart LR
+ subgraph NET["Réseau 10.203.73.0/24 · passerelle et DNS 10.203.73.1"]
+  subgraph CL["Cluster Proxmox VE : cluster-pve1"]
+   P1["sisr-ha04-pve1<br/>VM 100 vm-test"]
+   P2["sisr-ha04-pve2"]
+   P3["sisr-ha04-pve3"]
+  end
+  PBS["PBS · 4e machine<br/>datastore · port 8007"]
+ end
+ P1 &lt;--&gt;|corosync| P2
+ P2 &lt;--&gt;|corosync| P3
+ P1 &lt;--&gt;|corosync| P3
+ P1 -.->|réplication ZFS| P2
+ P1 -.->|réplication ZFS| P3
+ P1 ==>|sauvegardes planifiées| PBS</pre></div>
+    <h3 class="sub reveal">TP 1 · Construire le cluster</h3>
+    <div class="px-prog reveal"><div class="bar"><i id="tp1-bar"></i></div><span id="tp1-pct"></span></div>
+    <ol class="px-list reveal" id="tp1"></ol>
+    <h3 class="sub reveal">Captures du TP</h3>
+    <div class="shots reveal">
+      <figure><img loading="lazy" src="assets/proxmox-vm100.webp" alt="Interface Proxmox, VM 100 vm-test"><figcaption><strong>Interface du cluster.</strong> Trois nœuds dans l'arbre, la VM 100 « vm-test » en cours d'exécution, et les stockages local et local-zfs.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/install-partitions.webp" alt="Partitionnement Debian"><figcaption><strong>Installation de Debian dans la VM.</strong> Partitionnement du disque virtuel de 8,6 Go.</figcaption></figure>
+      <figure><img loading="lazy" src="assets/install-apt.webp" alt="Installation de Debian, gestion des paquets"><figcaption><strong>Installation du système de base.</strong> Debian GNU/Linux 13 « Trixie » installé depuis l'ISO, puis configuration d'APT.</figcaption></figure>
+    </div>
+    <div class="glass-card reveal incident"><span class="project-badge">Cas d'incident</span><h3>Pas de réseau depuis le nœud</h3>
+      <p>Depuis le shell du nœud, le DNS configuré est 10.203.73.1 mais aucune réponse : <code>ping</code> vers 10.203.86.1 et 8.8.8.8 à 100 % de perte, <code>nslookup</code> en délai dépassé.</p>
+      <p><strong>Ma méthode, couche par couche :</strong> adresse et route locales (<code>ip a</code>, <code>ip r</code>), ping de la passerelle, ping d'une IP publique, puis résolution de nom. Tant que la passerelle ne répond pas, le problème n'est pas le DNS.</p>
+      <figure><img loading="lazy" src="assets/dns-diagnostic.webp" alt="Diagnostic ping et nslookup"></figure></div>
+    <h3 class="sub reveal">TP 2 · Les défenses du jeu</h3>
+    <p class="lead reveal">Sept protections pour qu'une VM survive à une erreur, une suppression ou la perte d'un serveur. Clique sur chacune.</p>
+    <div class="reveal" id="tp2"></div>
+  </section>
+  <footer class="footer"><div class="container footer-content"><p>© 2026 Mehdi Ennar · TP Proxmox BTS SIO SISR</p></div></footer>
+</div>
+
 <div class="page" id="page-veille">
   <section class="section container">
     <div class="section-heading reveal">
@@ -508,15 +437,13 @@
       </div>
     </div>
 
-    <!-- Stats -->
-    <div class="veille-stats-grid reveal">
-      <div class="veille-stat"><strong>7 100</strong><span>attaques par jour en 2024</span></div>
-      <div class="veille-stat"><strong>2,7 M$</strong><span>rançon moyenne payée (grandes entreprises)</span></div>
-      <div class="veille-stat"><strong>42%</strong><span>des attaques utilisent l'IA</span></div>
-      <div class="veille-stat"><strong>&lt; 4h</strong><span>délai moyen de chiffrement</span></div>
-    </div>
-
-    <!-- Partie 1 -->
+    <div class="veille-stats-grid reveal"><div class="veille-stat"><strong>128</strong><span>ransomwares en France en 2025 (141 en 2024)</span></div><div class="veille-stat"><strong>3586</strong><span>événements de sécurité traités par l'ANSSI en 2025</span></div><div class="veille-stat"><strong>21%</strong><span>des cas portés par Qilin, première famille</span></div><div class="veille-stat"><strong>-18%</strong><span>d'événements par rapport à 2024 (effet Jeux olympiques)</span></div></div>
+<div class="charts-2 reveal"><div class="glass-card"><div class="cv"><canvas id="chart-v1"></canvas></div></div><div class="glass-card"><div class="cv"><canvas id="chart-v2"></canvas></div></div></div>
+<p class="src-note">Sources : ANSSI, Panorama de la cybermenace 2025 (11 mars 2026) ; Infosecurity Magazine.</p>
+<div class="section-heading reveal" style="margin:36px 0 16px"><p class="section-tag">Actualités récentes</p><h2>Ce qui a changé en 2026</h2></div>
+<div class="actus reveal" id="actus"></div>
+<div class="glass-card reveal" style="margin:24px 0"><h3>Un point de nuance</h3><p>Les chiffres de l'ANSSI montrent un recul des ransomwares connus en France, en partie grâce aux opérations des forces de l'ordre, mais le CERT-FR observe une hausse nette de l'exfiltration de données. L'IA est utilisée pour gagner en efficacité sans être, à ce stade, une rupture complète : les défenses de base (sauvegardes testées, moindre privilège, sensibilisation) gardent toute leur valeur.</p></div>
+<!-- Partie 1 -->
     <div class="veille-section reveal">
       <h3>Comment un ransomware fonctionne, et ce que l'IA change</h3>
       <p>Un ransomware classique suit toujours à peu près le même cycle : infection (email piégé, vulnérabilité non corrigée), propagation dans le réseau, chiffrement des fichiers avec des algorithmes comme AES-256 ou RSA-2048, puis demande de rançon en cryptomonnaie. Ce mécanisme de base n'a pas vraiment changé. Ce qui a changé, c'est tout ce qui se passe avant et pendant l'attaque.</p>
@@ -553,7 +480,7 @@
       <h3>Ce que je retiens de cette veille</h3>
       <p>L'intelligence artificielle n'a pas inventé de nouvelles failles, mais elle a rendu les attaques existantes beaucoup plus rapides, plus ciblées et plus difficiles à repérer. Pour un futur professionnel en SISR, ça confirme que la sécurité ne se joue pas seulement sur des outils techniques : c'est autant une question de sauvegardes bien pensées, de sensibilisation des utilisateurs, et de veille continue  parce que les méthodes des attaquants changent vite, et qu'il vaut mieux les suivre que les découvrir en subissant une attaque.</p>
       <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:16px">
-        <a href="Veille_Technologique_Ennar_Mehdi.pdf" download class="btn btn-primary">Télécharger le rapport complet (PDF)</a>
+        
       </div>
     </div>
 
@@ -600,8 +527,7 @@
             <div class="cv-name">Mehdi Ennar</div>
             <div class="cv-title">Étudiant BTS SIO  Cybersécurité / SISR</div>
             <div class="cv-contact-row">
-              <span>mehdi.ennar@gmail.com</span>
-              <span>+33 7 58 98 55 65</span>
+              <span><a href="#contact-section" data-page="home" onclick="setTimeout(()=>document.getElementById('contact-section').scrollIntoView({behavior:'smooth'}),150)">Me contacter via le formulaire</a></span>
               <span>Nice 06300</span>
             </div>
           </div>
@@ -653,6 +579,6 @@
 </div>
 
 <button class="back-to-top" id="back-to-top">↑</button>
-<script src="script.js"></script>
+<script src="vendor/chart.umd.js"></script><script src="vendor/gsap.min.js"></script><script src="vendor/mermaid.min.js"></script><script src="data.js"></script><script src="script.js"></script><script src="app2.js"></script>
 </body>
 </html>
